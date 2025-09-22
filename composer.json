@@ -14,35 +14,34 @@
             "Jascha030\\DI\\ServiceProvider\\": "src/"
         }
     },
-    "require": {
-        "php": "~8.0||~8.1||8.2",
-        "psr/container": "^1||^2"
-    },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
+        "ergebnis/composer-normalize": "^2.48",
         "roave/security-advisories": "dev-latest"
+    },
+    "suggest": {
+        "psr/container": "For using the ServiceProvider with a PSR-11 ContainerInterface implementation"
     },
     "config": {
         "platform-check": false,
-        "platform": {
-            "php": "8.0.2"
-        },
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
+            "ergebnis/composer-normalize": true
+        }
     },
-    "archive": {
-        "exclude": [
-            ".github/",
-            ".phive/",
-            ".var/",
-            "tools/",
-            ".php-cs-fixer.dist.php",
-            "phpstan.neon",
-            ".editorconfig"
-        ]
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": true
+        }
     },
     "scripts": {
-        "phpstan": "tools/phpstan",
-        "php-cs-fixer": "tools/php-cs-fixer",
-        "format": "@php-cs-fixer fix --config=.php-cs-fixer.dist.php",
-        "analyze": "@phpstan analyze -c phpstan.neon"
+        "analyze": "./vendor/bin/phpstan analyze --memory-limit=-1 -c ./phpstan.neon.dist",
+        "format": "./vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+    },
+    "script-descriptions": {
+        "analyze": "Run static analysis with PHPStan",
+        "format": "Run code formatting with PHP CS Fixer"
     }
 }
