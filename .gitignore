@@ -1,20 +1,19 @@
-# Dynamic
-.var/cache/php-cs-fixer/*
-!.var/cache/php-cs-fixer/.gitkeep
+### Git Ignore File for PHP Projects
+
+# IDE Projectfiles
+/.idea/
+/.var/
+/.vscode/
+
+# Env
+/.env
+/.pm.toml
 
 # Dependencies
 vendor/
-
-# Env
-.env
-.pm.toml
-
-# IDE Projectfiles
-.idea/
-.vscode/
+.var/
 
 # Other
 *.DS_Store
 .DS_Store
 *.sql
-TODO.md
